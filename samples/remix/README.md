@@ -1,4 +1,4 @@
-﻿# Remix Sample
+# Remix Sample
 
 Example on plugging imgit to [remix](https://remix.run) web framework:
 

@@ -1,4 +1,4 @@
-﻿import { Meta, Links, Scripts } from "@remix-run/react";
+import { Meta, Links, Scripts } from "@remix-run/react";
 import "./app.css";
 import "imgit/styles";
 import "imgit/styles/youtube";

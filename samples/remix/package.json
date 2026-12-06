@@ -1,4 +1,4 @@
-﻿{
+{
     "type": "module",
     "scripts": {
         "dev": "remix vite:dev",

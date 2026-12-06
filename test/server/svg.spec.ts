@@ -1,4 +1,4 @@
-﻿import { it, expect, beforeEach, afterEach } from "vitest";
+import { it, expect, beforeEach, afterEach } from "vitest";
 import { setup, tear, boot, std, asset } from "./common.js";
 import { buildAll } from "../../src/server/transform/6-build.js";
 import svg from "../../src/plugin/svg.js";

@@ -1,4 +1,4 @@
-﻿# Vite Sample
+# Vite Sample
 
 Example on plugging imgit to [vite](https://vitejs.dev) bundler:
 

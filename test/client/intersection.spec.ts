@@ -1,4 +1,4 @@
-﻿import { it, expect, beforeEach, afterEach } from "vitest";
+import { it, expect, beforeEach, afterEach } from "vitest";
 import { Global, VideoElement, SourceElement, setup, tear, ctx } from "./common.js";
 
 declare let global: Global;

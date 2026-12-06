@@ -1,4 +1,4 @@
-﻿import { it, expect, vi } from "vitest";
+import { it, expect, vi } from "vitest";
 import { std, boot } from "./common.js";
 import vite from "../../src/plugin/vite.js";
 import youtube from "../../src/plugin/youtube/index.js";

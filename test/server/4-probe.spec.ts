@@ -1,4 +1,4 @@
-﻿import { it, expect, vi, beforeEach, afterEach } from "vitest";
+import { it, expect, vi, beforeEach, afterEach } from "vitest";
 import { setup, tear, boot, std, asset } from "./common.js";
 import { cache, ctx } from "../../src/server/index.js";
 import { probeAll } from "../../src/server/transform/4-probe.js";

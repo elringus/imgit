@@ -1,4 +1,4 @@
-﻿import { stages } from "./transform/index.js";
+import { stages } from "./transform/index.js";
 import { EncodedContent, ContentInfo, BuiltAsset } from "./asset.js";
 
 /** Result of importing asset via imgit. */

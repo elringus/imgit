@@ -1,3 +1,4 @@
+set -e
 rm -rf dist
 tsc --build src
 cp src/client.d.ts dist

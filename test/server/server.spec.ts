@@ -1,4 +1,4 @@
-﻿import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { setup, tear, boot, std, defs } from "./common.js";
 import { transform, exit, cfg } from "../../src/server/index.js";
 

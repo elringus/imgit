@@ -1,4 +1,4 @@
-﻿import { it, expect, vi } from "vitest";
+import { it, expect, vi } from "vitest";
 import { boot } from "./common.js";
 import { isImgitAssetImport, importImgitAsset } from "../../src/server/import.js";
 import { ContentInfo, EncodedContent } from "../../src/server/index.js";

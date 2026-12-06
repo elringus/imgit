@@ -1,4 +1,4 @@
-﻿# Asset Import
+# Asset Import
 
 By default, imgit is set up to detect and transform Markdown syntax in the source content. This works best for simple documentation and blog websites, but may not be flexible enough for more complex apps authored with frameworks like React.
 

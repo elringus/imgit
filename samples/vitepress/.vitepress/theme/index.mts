@@ -1,4 +1,4 @@
-﻿import DefaultTheme from "vitepress/theme";
+import DefaultTheme from "vitepress/theme";
 import "./styles.css";
 
 // Have to import client assets manually due to vitepress

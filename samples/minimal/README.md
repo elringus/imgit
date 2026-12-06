@@ -1,4 +1,4 @@
-﻿# Minimal Sample
+# Minimal Sample
 
 Example on using imgit directly, without plugging into bundlers:
 

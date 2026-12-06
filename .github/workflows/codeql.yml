@@ -17,20 +17,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [ 'javascript' ]
+        language: [ javascript-typescript, actions ]
     steps:
       - name: checkout
-        uses: actions/checkout@v4
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 20
+        uses: actions/checkout@v6
       - name: initialize codeql
-        uses: github/codeql-action/init@v2
+        uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
-      - name: build
-        run: |
-          npm install
-          bash scripts/build.sh
+          build-mode: none
       - name: analyze
-        uses: github/codeql-action/analyze@v2
+        uses: github/codeql-action/analyze@v4

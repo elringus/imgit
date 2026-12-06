@@ -1,4 +1,4 @@
-﻿import { it, expect, beforeEach, afterEach } from "vitest";
+import { it, expect, beforeEach, afterEach } from "vitest";
 import { setup, tear, boot, asset, std } from "./common.js";
 import { cache } from "../../src/server/index.js";
 import { resolveAll } from "../../src/server/transform/2-resolve.js";

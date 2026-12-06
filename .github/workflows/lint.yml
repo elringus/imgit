@@ -6,11 +6,14 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   editor:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v6
+      - uses: editorconfig-checker/action-editorconfig-checker@v2
       - name: editorconfig
-        run: |
-          docker run --rm --volume=$PWD:/check mstruebing/editorconfig-checker ec --exclude "\.git|[\\/]public[\\/]|[\\/]assets[\\/]"
+        run: editorconfig-checker --exclude '(^|/)(public|assets)/'

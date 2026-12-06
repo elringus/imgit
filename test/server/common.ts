@@ -1,4 +1,4 @@
-﻿import { vi } from "vitest";
+import { vi } from "vitest";
 import { Platform, Prefs, exit, cache, boot as bootServer } from "../../src/server/index.js";
 import { createDefaults } from "../../src/server/config/index.js";
 import { BuiltAsset } from "../../src/server/asset.js";

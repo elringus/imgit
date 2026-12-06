@@ -1,4 +1,4 @@
-﻿import { defineConfig } from "vite";
+import { defineConfig } from "vite";
 import { unstable_vitePlugin as remix } from "@remix-run/dev";
 
 // Importing imgit plugin for vite, as well as imgit plugins

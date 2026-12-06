@@ -1,4 +1,4 @@
-﻿# GPU Acceleration
+# GPU Acceleration
 
 Encoding is performed on CPU by default. While ffmpeg uses available CPU instructions to speed up the process, it's still much slower compared to encoding directly on GPU, sometimes in order of magnitude.
 

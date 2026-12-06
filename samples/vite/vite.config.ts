@@ -1,4 +1,4 @@
-﻿import { defineConfig } from "vite";
+import { defineConfig } from "vite";
 
 // Importing imgit plugin for vite, as well as imgit plugins
 // for YouTube and SVG. In order for relative imports to work

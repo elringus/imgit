@@ -1,4 +1,4 @@
-﻿import { it, expect, beforeEach, afterEach, vi } from "vitest";
+import { it, expect, beforeEach, afterEach, vi } from "vitest";
 import { setup, tear, boot, asset } from "./common.js";
 import { rewriteAll } from "../../src/server/transform/7-rewrite.js";
 

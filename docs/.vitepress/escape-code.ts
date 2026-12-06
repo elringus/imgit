@@ -1,4 +1,4 @@
-﻿import { Plugin, CapturedAsset, stages } from "imgit/server";
+import { Plugin, CapturedAsset, stages } from "imgit/server";
 
 type Range = { start: number; end: number; };
 

@@ -1,4 +1,4 @@
-﻿import { Mock, vi } from "vitest";
+import { Mock, vi } from "vitest";
 
 // Mock browser API subset used by the tested client code.
 export type Global = {

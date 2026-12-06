@@ -1,4 +1,4 @@
-﻿import { it, expect, beforeEach, afterEach } from "vitest";
+import { it, expect, beforeEach, afterEach } from "vitest";
 import { setup, tear, boot } from "./common.js";
 import { captureAll } from "../../src/server/transform/1-capture.js";
 

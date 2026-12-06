@@ -1,4 +1,4 @@
-﻿import { it, expect, vi } from "vitest";
+import { it, expect, vi } from "vitest";
 import astro from "../../src/plugin/astro.js";
 import youtube from "../../src/plugin/youtube/index.js";
 
