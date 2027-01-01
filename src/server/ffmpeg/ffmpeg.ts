@@ -26,7 +26,7 @@ function buildFilter(info: ContentInfo, spec: EncodeSpec, mapAlpha?: boolean): s
     const scale = spec.scale ? `scale=iw*${spec.scale}:${spec.codec ? "-1" : "-2"}` : "copy";
     const box = spec.blur ? `boxblur=${evalBlur(spec.blur, info, spec.scale)}` : null;
     const rgb = [select, scale, box].filter(x => x).join(",");
-    const a = [select, "alphaextract", scale, box].filter(x => x).join(",");
+    const a = [select, "alphaextract", scale, box, "setparams=colorspace=unknown"].filter(x => x).join(",");
     return `-filter_complex "[0:v]${rgb}${mapAlpha ? `[rgb];[0:v]${a}[a]` : ""}"`;
 }
 
