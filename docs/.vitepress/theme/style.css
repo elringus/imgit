@@ -1,3 +1,6 @@
+@import "imgit/styles";
+@import "imgit/styles/youtube";
+
 /** https://github.com/vuejs/vitepress/blob/main/src/client/theme-default/styles/vars.css */
 
 @font-face {
@@ -66,11 +69,6 @@ pre {
 
 .vp-doc a {
     text-underline-position: from-font;
-}
-
-.external-link-icon {
-    margin-left: -1px;
-    margin-right: 2px;
 }
 
 details summary {

@@ -16,7 +16,7 @@ await boot({ plugins: [youtube({ title: false })] });
 ```
 — this will remove titles from the YouTube's HTML.
 
-Plugin objects has nine total hooks: 7 for each transformation stage, 1 for serving the assets (eg, to upload to a CDN) and another for injecting client-side assets, such JavaScript modules and CSS. Consult API reference for details.
+The [Plugin type](https://github.com/elringus/imgit/blob/main/src/server/config/plugin.ts) defines nine optional hooks: one for each of the seven transformation stages, one for serving assets (e.g. uploading them to a CDN), and one for injecting client-side JavaScript and CSS.
 
 Each transformation stage hook is a function, that accepts same input as the built-in handler and is expected to return either `boolean` or `Promise<boolean>`. Return `true` to prevent built-in handler from processing the asset at that stage, `false` otherwise.
 
@@ -53,5 +53,3 @@ import plugin from "./plugin.ts";
 // Inject plugin object.
 await boot({ plugins: [plugin] });
 ```
-
-Find more about available plugin options in the [API reference](/api/server/type-aliases/Plugin).

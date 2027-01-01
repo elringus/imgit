@@ -1,5 +1,4 @@
-import { defineConfig, DefaultTheme } from "vitepress";
-import md from "./md";
+import { defineConfig } from "vitepress";
 import escapeCode from "./escape-code";
 import imgit from "imgit/vite";
 import svg from "imgit/svg";
@@ -13,7 +12,6 @@ export default defineConfig({
     appearance: "dark",
     cleanUrls: true,
     lastUpdated: true,
-    markdown: md,
     vite: { plugins: [imgit({ width: 688, plugins: [svg(), youtube(), escapeCode] })] },
     head: [
         ["link", { rel: "icon", href: "/favicon.svg" }],
@@ -26,6 +24,7 @@ export default defineConfig({
     themeConfig: {
         logo: { src: "/favicon.svg" },
         logoLink: "/",
+        externalLinkIcon: true,
         socialLinks: [{ icon: "github", link: "https://github.com/elringus/imgit" }],
         search: { provider: "local", options: { detailedView: true } },
         lastUpdated: { text: "Updated", formatOptions: { dateStyle: "medium" } },
@@ -36,7 +35,6 @@ export default defineConfig({
         docFooter: { prev: "Previous page", next: "Next page" },
         nav: [
             { text: "Guide", link: "/guide/", activeMatch: "/guide/" },
-            { text: "Reference", link: "/api/", activeMatch: "/api/" },
             {
                 text: `v${(await import("./../../package.json")).version}`, items: [
                     { text: "Changes", link: "https://github.com/elringus/imgit/releases/latest" },
@@ -72,17 +70,8 @@ export default defineConfig({
                         { text: "VitePress", link: "/guide/integrations/vitepress" }
                     ]
                 }
-            ],
-            "/api/": await getApiSidebar()
+            ]
         }
     },
     sitemap: { hostname: "https://imgit.elringus.com" }
 });
-
-async function getApiSidebar(): Promise<DefaultTheme.SidebarItem[]> {
-    const items = (await import("./../api/typedoc-sidebar.json")).default;
-    const server = items.find(i => i.text === "server");
-    const client = items.find(i => i.text === "client");
-    const other = items.filter(i => i !== server && i !== client);
-    return [{ text: "Reference", items: [server, client, ...other] }];
-}

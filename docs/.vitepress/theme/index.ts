@@ -1,10 +1,8 @@
 import DefaultTheme from "vitepress/theme-without-fonts";
 import "./style.css";
 
-// Have to import client assets manually due to vitepress
-// bug: https://github.com/vuejs/vitepress/issues/3314
-import "imgit/styles";
-import "imgit/styles/youtube";
+// VitePress skips transformIndexHtml during builds:
+// https://github.com/vuejs/vitepress/issues/3314
 import "imgit/client";
 import "imgit/client/youtube";
 

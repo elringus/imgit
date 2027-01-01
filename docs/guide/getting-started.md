@@ -119,5 +119,4 @@ await exit();
 Find minimal sample on using imgit directly with Deno runtime on GitHub: https://github.com/elringus/imgit/tree/main/samples/minimal.
 :::
 
-
-Find available configuration options in the [API reference](/api/server/type-aliases/Options.md). For available extension points (hooks), check out [plugins guide](/guide/plugins).
+See the [configuration options](https://github.com/elringus/imgit/blob/main/src/server/config/options.ts) and the [plugins guide](/guide/plugins) for ways to customize imgit.

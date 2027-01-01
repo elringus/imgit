@@ -26,7 +26,6 @@ jobs:
         working-directory: docs
         run: |
           npm install
-          npm run docs:api
           npm run docs:build
       - uses: actions/upload-pages-artifact@v5
         with:

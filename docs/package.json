@@ -1,15 +1,13 @@
 {
     "type": "module",
     "scripts": {
-        "docs:api": "sh scripts/api.sh",
         "docs:dev": "vitepress dev",
         "docs:build": "vitepress build",
         "docs:preview": "vitepress preview"
     },
     "devDependencies": {
-        "typescript": "^5.3.3",
-        "vitepress": "^1.0.0-rc.44",
-        "typedoc-vitepress-theme": "^1.0.0-next.9",
-        "imgit": "^0.2.1"
+        "typescript": "7.1.2",
+        "vitepress": "1.6.4",
+        "imgit": "0.2.1"
     }
 }

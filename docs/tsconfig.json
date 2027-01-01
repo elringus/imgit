@@ -2,7 +2,9 @@
     "compilerOptions": {
         "module": "esnext",
         "target": "esnext",
-        "moduleResolution": "bundler"
+        "moduleResolution": "bundler",
+        "skipLibCheck": true,
+        "types": ["vite/client"]
     },
     "include": [".vitepress/**/*"]
 }
