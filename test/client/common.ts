@@ -3,7 +3,6 @@ import { Mock, vi } from "vitest";
 // Mock browser API subset used by the tested client code.
 export type Global = {
     window: {
-        navigator: { userAgent: string };
         open: Mock<(url: string, target: string) => void>;
         MutationObserver?: object;
         IntersectionObserver?: object;
@@ -54,7 +53,6 @@ export class VideoElement extends Element {
 // https://developer.mozilla.org/docs/Web/API/HTMLSourceElement
 export class SourceElement extends Element {
     public src = "";
-    public type = "";
     constructor() { super("SOURCE"); }
 }
 
@@ -107,7 +105,6 @@ export const ctx: {
 
 export function setup(global: Global): void {
     global.window = {
-        navigator: { userAgent: "" },
         open: vi.fn(),
         MutationObserver: MutationObserverMock,
         IntersectionObserver: IntersectionObserverMock

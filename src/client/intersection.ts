@@ -1,5 +1,4 @@
 const observer = canObserve() ? new IntersectionObserver(handleIntersections) : undefined;
-const edge = observer && isEdge();
 
 export function observeVideo(video: HTMLVideoElement) {
     observer?.observe(video);
@@ -21,7 +20,7 @@ function handleIntersections(entries: IntersectionObserverEntry[], observer: Int
 
 function handleIntersection(entry: IntersectionObserverEntry, observer: IntersectionObserver) {
     for (const child of entry.target.children)
-        if (isSource(child) && child.dataset.imgitSrc && !av1OnEdge(child))
+        if (isSource(child) && child.dataset.imgitSrc)
             child.src = child.dataset.imgitSrc;
     (<HTMLVideoElement>entry.target).load();
     observer.unobserve(entry.target);
@@ -29,16 +28,4 @@ function handleIntersection(entry: IntersectionObserverEntry, observer: Intersec
 
 function isSource(element: Element): element is HTMLSourceElement {
     return element.tagName === "SOURCE";
-}
-
-function av1OnEdge(source: HTMLSourceElement) {
-    // Edge has a bug where it thinks it can play av01, while actually can't.
-    // https://stackoverflow.com/questions/64212993
-    return edge && source.type.includes("codecs=av01");
-}
-
-function isEdge() {
-    // https://learn.microsoft.com/en-us/microsoft-edge/web-platform/user-agent-guidance
-    const agent = window.navigator.userAgent;
-    return agent.includes("Edg/") || agent.includes("EdgiOS/") || agent.includes("EdgA/");
 }

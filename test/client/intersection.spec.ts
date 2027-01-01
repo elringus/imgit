@@ -56,17 +56,14 @@ it("doesn't load or unobserve video when not intersecting", async () => {
     expect(ctx.intersection.observer!.unobserve).not.toHaveBeenCalled();
 });
 
-it("doesn't assign av1 source, but loads the video on edge (workaround for edge bug)", async () => {
-    global.window.navigator.userAgent = "Edg/";
+it("ignores unrelated video sources", async () => {
     await importModule();
     const source = new SourceElement();
-    source.dataset.imgitSrc = "x";
-    source.type = "video/mp4; codecs=av01";
+    source.src = "video.mp4";
     const video = new VideoElement();
     video.children.push(source);
     ctx.intersection.intersect!([{ target: video, isIntersecting: true }]);
-    expect(source.src).toStrictEqual("");
-    expect(video.load).toHaveBeenCalled();
+    expect(source.src).toStrictEqual("video.mp4");
 });
 
 async function importModule(): Promise<void> {

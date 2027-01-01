@@ -48,7 +48,6 @@ function handleAdded(added: Element) {
 }
 
 function handleImageAdded(image: HTMLImageElement) {
-    // Height check is a hack for firefox, which returns false-positive on complete.
     if (image.complete && image.naturalHeight > 0) signalLoaded(image);
     else image.addEventListener(IMAGE_LOADED_EVENT, handleLoaded);
 }
