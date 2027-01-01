@@ -166,11 +166,21 @@ it("handles retry response", async () => {
     asset.content.src = "http://host.name/file.png";
     std.fetch.mockReturnValueOnce(<never>Promise.resolve({
         status: 429,
-        headers: <never>new Map([["retry-after", "10"]])
+        headers: new Headers({ "retry-after": "10" })
     } satisfies Partial<Response>));
     await fetchAll([asset]);
     expect(std.wait).toHaveBeenCalledWith(10);
     expect(std.fetch).toHaveBeenCalledTimes(2);
+});
+
+it("stops retrying 429 responses at the configured limit", async () => {
+    await boot({ fetch: { retries: 1 } });
+    asset.content.src = "http://host.name/file.png";
+    const response = new Response(null, { status: 429, headers: { "Retry-After": "0" } });
+    std.fetch.mockResolvedValueOnce(response).mockResolvedValueOnce(response);
+    await expect(fetchAll([asset])).rejects.toThrow(/429 Too Many Requests/);
+    expect(std.fetch).toHaveBeenCalledTimes(2);
+    expect(std.wait).toHaveBeenCalledTimes(1);
 });
 
 it("throws when retry response misses retry-after header", async () => {
@@ -178,7 +188,7 @@ it("throws when retry response misses retry-after header", async () => {
     asset.content.src = "http://host.name/file.png";
     std.fetch.mockReturnValueOnce(<never>Promise.resolve({
         status: 429,
-        headers: <never>new Map([])
+        headers: new Headers()
     } satisfies Partial<Response>));
     await expect(fetchAll([asset])).rejects.toThrow(/429 without retry-after header/);
 });
@@ -188,9 +198,9 @@ it("throws when retry response's retry-after header is not a number", async () =
     asset.content.src = "http://host.name/file.png";
     std.fetch.mockReturnValueOnce(<never>Promise.resolve({
         status: 429,
-        headers: <never>new Map([["retry-after", "later"]])
+        headers: new Headers({ "retry-after": "later" })
     } satisfies Partial<Response>));
-    await expect(fetchAll([asset])).rejects.toThrow(/429 without retry-after header/);
+    await expect(fetchAll([asset])).rejects.toThrow(/429 with invalid retry-after header/);
 });
 
 it("allows compatible plugin override behaviour", async () => {

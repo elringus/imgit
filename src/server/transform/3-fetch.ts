@@ -62,10 +62,14 @@ async function fetchAndWriteTo(src: string, out: string, signal: AbortSignal): P
 }
 
 async function handleRetryResponse(src: string, out: string, response: Response): Promise<void> {
-    const delay = Number(response.headers.get("retry-after"));
-    if (isNaN(delay)) throw Error(`${src}: 429 without retry-after header (${delay}).`);
+    const delay = response.headers.get("retry-after");
+    if (!delay) throw Error(`${src}: 429 without retry-after header.`);
+    if (!/^\d+$/.test(delay)) throw Error(`${src}: 429 with invalid retry-after header (${delay}).`);
+    const retries = ctx.retries.get(src) ?? 0;
+    if (retries >= cfg.fetch.retries) throw Error(`${src}: 429 Too Many Requests.`);
+    ctx.retries.set(src, retries + 1);
     std.log.warn(`Too many fetch requests; the host asked to wait ${delay} seconds.`);
-    await std.wait(delay);
+    await std.wait(Number(delay));
     return fetchWithTimeout(src, out);
 }
 
