@@ -57,6 +57,7 @@ async function fetchWithTimeout(src: string, out: string): Promise<void> {
 async function fetchAndWriteTo(src: string, out: string, signal: AbortSignal): Promise<void> {
     const response = await std.fetch(src, signal);
     if (response.status === 429) return handleRetryResponse(src, out, response);
+    if (!response.ok) throw Error(`${src}: HTTP ${response.status}.`);
     await ensureDir(std.path.dirname(out));
     return std.fs.write(out, new Uint8Array(await response.arrayBuffer()));
 }

@@ -7,10 +7,7 @@ beforeEach(setup);
 afterEach(tear);
 
 beforeEach(() => {
-    std.fetch.mockReturnValue(<never>Promise.resolve({
-        status: 200,
-        arrayBuffer: () => Promise.resolve(new ArrayBuffer(0))
-    } satisfies Partial<Response>));
+    std.fetch.mockResolvedValue(new Response());
 });
 
 it("resolves local path from configured root for assets with relative src", async () => {
@@ -132,6 +129,15 @@ it("caches fetched file size", async () => {
     std.fs.size.mockReturnValue(Promise.resolve(7));
     await fetchAll([asset]);
     expect(cache.sizes[asset.content.src]).toStrictEqual(7);
+});
+
+it("doesn't save or cache HTTP error responses", async () => {
+    await boot({ fetch: { retries: 0 } });
+    asset.content.src = "http://host.name/file.png";
+    std.fetch.mockResolvedValueOnce(new Response("Not Found", { status: 404 }));
+    await expect(fetchAll([asset])).rejects.toThrow(/404/);
+    expect(std.fs.write).not.toHaveBeenCalled();
+    expect(asset.content.src in cache.sizes).toBeFalsy();
 });
 
 it("retries failed fetches up to the limit specified in config, then throws", async () => {
