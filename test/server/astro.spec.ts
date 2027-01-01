@@ -13,14 +13,14 @@ it("injects main client module and styles", async () => {
     const hook = astro().hooks["astro:config:setup"]!;
     const injectScript = vi.fn();
     await hook({ updateConfig: vi.fn(), injectScript });
-    expect(injectScript).toBeCalledWith("page", expect.stringContaining("imgit/src/client/index.js"));
-    expect(injectScript).toBeCalledWith("page", expect.stringContaining("imgit/src/client/styles.css"));
+    expect(injectScript).toBeCalledWith("page", expect.stringContaining("/src/client/index.js"));
+    expect(injectScript).toBeCalledWith("page", expect.stringContaining("/src/client/styles.css"));
 });
 
 it("injects plugin client modules and styles", async () => {
     const hook = astro({ plugins: [youtube()] }).hooks["astro:config:setup"]!;
     const injectScript = vi.fn();
     await hook({ updateConfig: vi.fn(), injectScript });
-    expect(injectScript).toBeCalledWith("page", expect.stringContaining("imgit/src/plugin/youtube/client.js"));
-    expect(injectScript).toBeCalledWith("page", expect.stringContaining("imgit/src/plugin/youtube/styles.css"));
+    expect(injectScript).toBeCalledWith("page", expect.stringContaining("/src/plugin/youtube/client.js"));
+    expect(injectScript).toBeCalledWith("page", expect.stringContaining("/src/plugin/youtube/styles.css"));
 });
