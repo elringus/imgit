@@ -11,22 +11,22 @@ it("doesn't throw when attempting to observe while document is not defined", asy
     delete global.document;
     await importModule();
     expect(() => module.observeMutations()).not.toThrow();
-    expect(MutationObserver).not.toBeCalled();
+    expect(MutationObserver).not.toHaveBeenCalled();
 });
 
 it("doesn't throw when attempting to observe while MutationObserver is not in window", async () => {
     delete global.window.MutationObserver;
     await importModule();
     expect(() => module.observeMutations()).not.toThrow();
-    expect(MutationObserver).not.toBeCalled();
+    expect(MutationObserver).not.toHaveBeenCalled();
 });
 
 it("observes and queries body when window and MutationObserver are available", async () => {
     await importModule();
     module.observeMutations();
-    expect(MutationObserver).toBeCalled();
-    expect(ctx.mutation.observer!.observe).toBeCalledWith(document.body, expect.anything());
-    expect(document.body.querySelectorAll).toBeCalled();
+    expect(MutationObserver).toHaveBeenCalled();
+    expect(ctx.mutation.observer!.observe).toHaveBeenCalledWith(document.body, expect.anything());
+    expect(document.body.querySelectorAll).toHaveBeenCalled();
 });
 
 it("invokes custom handlers on mutation", async () => {
@@ -35,8 +35,8 @@ it("invokes custom handlers on mutation", async () => {
     const removed = vi.fn();
     module.addHandler([added, removed]);
     ctx.mutation.mutate!([{ addedNodes: [document.body], removedNodes: [document.body] }]);
-    expect(added).toBeCalledWith(document.body);
-    expect(removed).toBeCalledWith(document.body);
+    expect(added).toHaveBeenCalledWith(document.body);
+    expect(removed).toHaveBeenCalledWith(document.body);
 });
 
 it("ignores non-element node mutation", async () => {
@@ -46,8 +46,17 @@ it("ignores non-element node mutation", async () => {
     const removed = vi.fn();
     module.addHandler([added, removed]);
     ctx.mutation.mutate!([{ addedNodes: [node], removedNodes: [node] }]);
-    expect(added).not.toBeCalled();
-    expect(removed).not.toBeCalled();
+    expect(added).not.toHaveBeenCalled();
+    expect(removed).not.toHaveBeenCalled();
+});
+
+it("ignores added loadable elements other than images and videos", async () => {
+    await importModule();
+    const element = new Element("DIV");
+    global.document!.body.querySelectorAll.mockReturnValue([element]);
+    ctx.mutation.mutate!([{ addedNodes: [global.document!.body], removedNodes: [] }]);
+    expect(element.addEventListener).not.toHaveBeenCalled();
+    expect(ctx.intersection.observer!.observe).not.toHaveBeenCalled();
 });
 
 it("adds listener for load event on added unloaded images", async () => {
@@ -55,7 +64,7 @@ it("adds listener for load event on added unloaded images", async () => {
     const img = new ImageElement();
     global.document!.body.querySelectorAll.mockReturnValue([img]);
     ctx.mutation.mutate!([{ addedNodes: [global.document!.body], removedNodes: [] }]);
-    expect(img.addEventListener).toBeCalledWith("load", expect.anything());
+    expect(img.addEventListener).toHaveBeenCalledWith("load", expect.anything());
 });
 
 it("removes listener for load event on removed images", async () => {
@@ -66,7 +75,7 @@ it("removes listener for load event on removed images", async () => {
     global.document!.body.querySelectorAll.mockReturnValue([img]);
     ctx.mutation.mutate!([{ addedNodes: [global.document!.body], removedNodes: [] }]);
     ctx.mutation.mutate!([{ addedNodes: [], removedNodes: [global.document!.body] }]);
-    expect(img.removeEventListener).toBeCalledWith("load", loaded!);
+    expect(img.removeEventListener).toHaveBeenCalledWith("load", loaded!);
 });
 
 it("assigns loaded attribute to closest container when listened image loads", async () => {
@@ -104,7 +113,7 @@ it("assigns loaded attribute to closest container on added loaded images", async
     img.closest.mockReturnValue(container);
     global.document!.body.querySelectorAll.mockReturnValue([img]);
     ctx.mutation.mutate!([{ addedNodes: [global.document!.body], removedNodes: [] }]);
-    expect(img.addEventListener).not.toBeCalledWith("load", expect.anything());
+    expect(img.addEventListener).not.toHaveBeenCalledWith("load", expect.anything());
     expect(container.dataset.imgitLoaded).toBeDefined();
 });
 
@@ -124,7 +133,7 @@ it("observers intersection on added videos", async () => {
     const video = new VideoElement();
     global.document!.body.querySelectorAll.mockReturnValue([video]);
     ctx.mutation.mutate!([{ addedNodes: [global.document!.body], removedNodes: [] }]);
-    expect(observe).toBeCalledWith(video);
+    expect(observe).toHaveBeenCalledWith(video);
 });
 
 it("un-observers intersection on removed videos", async () => {
@@ -133,7 +142,7 @@ it("un-observers intersection on removed videos", async () => {
     const video = new VideoElement();
     global.document!.body.querySelectorAll.mockReturnValue([video]);
     ctx.mutation.mutate!([{ addedNodes: [], removedNodes: [global.document!.body] }]);
-    expect(unobserve).toBeCalledWith(video);
+    expect(unobserve).toHaveBeenCalledWith(video);
 });
 
 it("adds listener for load event on added unloaded videos", async () => {
@@ -141,7 +150,7 @@ it("adds listener for load event on added unloaded videos", async () => {
     const video = new VideoElement();
     global.document!.body.querySelectorAll.mockReturnValue([video]);
     ctx.mutation.mutate!([{ addedNodes: [global.document!.body], removedNodes: [] }]);
-    expect(video.addEventListener).toBeCalledWith("loadeddata", expect.anything());
+    expect(video.addEventListener).toHaveBeenCalledWith("loadeddata", expect.anything());
 });
 
 it("removes listener for load event on removed videos", async () => {
@@ -152,7 +161,7 @@ it("removes listener for load event on removed videos", async () => {
     global.document!.body.querySelectorAll.mockReturnValue([video]);
     ctx.mutation.mutate!([{ addedNodes: [global.document!.body], removedNodes: [] }]);
     ctx.mutation.mutate!([{ addedNodes: [], removedNodes: [global.document!.body] }]);
-    expect(video.removeEventListener).toBeCalledWith("loadeddata", loaded!);
+    expect(video.removeEventListener).toHaveBeenCalledWith("loadeddata", loaded!);
 });
 
 it("assigns loaded attribute to closest container when listened video loads", async () => {
@@ -176,7 +185,7 @@ it("assigns loaded attribute to closest container on added loaded videos", async
     img.closest.mockReturnValue(container);
     global.document!.body.querySelectorAll.mockReturnValue([img]);
     ctx.mutation.mutate!([{ addedNodes: [global.document!.body], removedNodes: [] }]);
-    expect(img.addEventListener).not.toBeCalledWith("loadeddata", expect.anything());
+    expect(img.addEventListener).not.toHaveBeenCalledWith("loadeddata", expect.anything());
     expect(container.dataset.imgitLoaded).toBeDefined();
 });
 

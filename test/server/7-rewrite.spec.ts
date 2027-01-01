@@ -26,12 +26,12 @@ it("allows compatible plugin override behaviour", async () => {
     await boot({ plugins: [{ rewrite: () => "" }] });
     const spy = vi.spyOn(asset, "html", "get");
     await rewriteAll("", [asset]);
-    expect(spy).not.toBeCalled();
+    expect(spy).not.toHaveBeenCalled();
 });
 
 it("doesn't allow incompatible plugin override behaviour", async () => {
     await boot({ plugins: [{}, { rewrite: () => null }] });
     const spy = vi.spyOn(asset, "html", "get");
     await rewriteAll("", [asset]);
-    expect(spy).toBeCalled();
+    expect(spy).toHaveBeenCalled();
 });

@@ -12,7 +12,7 @@ it("doesn't throw when attempting to observe while document is not defined", asy
     await importModule();
     expect(() => module.observeVideo(<never>{})).not.toThrow();
     expect(() => module.unobserveVideo(<never>{})).not.toThrow();
-    expect(IntersectionObserver).not.toBeCalled();
+    expect(IntersectionObserver).not.toHaveBeenCalled();
 });
 
 it("doesn't throw when attempting to observe while IntersectionObserver is not in window", async () => {
@@ -20,12 +20,12 @@ it("doesn't throw when attempting to observe while IntersectionObserver is not i
     await importModule();
     expect(() => module.observeVideo(<never>{})).not.toThrow();
     expect(() => module.unobserveVideo(<never>{})).not.toThrow();
-    expect(IntersectionObserver).not.toBeCalled();
+    expect(IntersectionObserver).not.toHaveBeenCalled();
 });
 
 it("creates observer on import when window and IntersectionObserver are available", async () => {
     await importModule();
-    expect(IntersectionObserver).toBeCalled();
+    expect(IntersectionObserver).toHaveBeenCalled();
 });
 
 it("invokes observe and unobserve when requested", async () => {
@@ -33,8 +33,8 @@ it("invokes observe and unobserve when requested", async () => {
     const video = new VideoElement();
     module.observeVideo(<never>video);
     module.unobserveVideo(<never>video);
-    expect(ctx.intersection.observer!.observe).toBeCalledWith(video);
-    expect(ctx.intersection.observer!.unobserve).toBeCalledWith(video);
+    expect(ctx.intersection.observer!.observe).toHaveBeenCalledWith(video);
+    expect(ctx.intersection.observer!.unobserve).toHaveBeenCalledWith(video);
 });
 
 it("assigns src from data-imgit-src attribute and loads video when intersected", async () => {
@@ -45,7 +45,15 @@ it("assigns src from data-imgit-src attribute and loads video when intersected",
     video.children.push(source);
     ctx.intersection.intersect!([{ target: video, isIntersecting: true }]);
     expect(source.src).toStrictEqual("x");
-    expect(video.load).toBeCalled();
+    expect(video.load).toHaveBeenCalled();
+});
+
+it("doesn't load or unobserve video when not intersecting", async () => {
+    await importModule();
+    const video = new VideoElement();
+    ctx.intersection.intersect!([{ target: video, isIntersecting: false }]);
+    expect(video.load).not.toHaveBeenCalled();
+    expect(ctx.intersection.observer!.unobserve).not.toHaveBeenCalled();
 });
 
 it("doesn't assign av1 source, but loads the video on edge (workaround for edge bug)", async () => {
@@ -58,7 +66,7 @@ it("doesn't assign av1 source, but loads the video on edge (workaround for edge 
     video.children.push(source);
     ctx.intersection.intersect!([{ target: video, isIntersecting: true }]);
     expect(source.src).toStrictEqual("");
-    expect(video.load).toBeCalled();
+    expect(video.load).toHaveBeenCalled();
 });
 
 async function importModule(): Promise<void> {

@@ -1,6 +1,7 @@
 import { it, expect, vi } from "vitest";
 import { std, boot } from "./common.js";
 import vite from "../../src/plugin/vite.js";
+import svg from "../../src/plugin/svg.js";
 import youtube from "../../src/plugin/youtube/index.js";
 
 it("invokes server boot on build start", async () => {
@@ -54,7 +55,7 @@ it("injects main client module and styles to index html", async () => {
 it("injects plugin client modules and styles to index html", async () => {
     await boot();
     std.path.resolve.mockReturnValue("foo");
-    expect(await vite({ plugins: [youtube()] }).transformIndexHtml.handler("", { filename: "" })).toStrictEqual({
+    expect(await vite({ plugins: [svg(), youtube()] }).transformIndexHtml.handler("", { filename: "" })).toStrictEqual({
         html: "",
         tags: [{
             tag: "link", injectTo: "head",
@@ -96,7 +97,7 @@ it("doesn't load non-imgit import", async () => {
     const load = vi.spyOn(await import("../../src/server/import.js"), "importImgitAsset");
     load.mockImplementation(() => Promise.reject());
     await vite().load("");
-    expect(load).not.toBeCalled();
+    expect(load).not.toHaveBeenCalled();
 });
 
 it("loads imgit import", async () => {
@@ -104,5 +105,5 @@ it("loads imgit import", async () => {
     const load = vi.spyOn(await import("../../src/server/import.js"), "importImgitAsset");
     load.mockImplementation(() => Promise.resolve("foo"));
     await vite().load("");
-    expect(load).toBeCalled();
+    expect(load).toHaveBeenCalled();
 });

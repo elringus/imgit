@@ -30,7 +30,7 @@ it("logs ffprobe error", async () => {
     await boot();
     std.exec.mockReturnValue(Promise.resolve({ out: ",,", err: Error("foo") }));
     await probeAll([asset]);
-    expect(std.log.err).toBeCalledWith("ffprobe error: foo");
+    expect(std.log.err).toHaveBeenCalledWith("ffprobe error: foo");
 });
 
 it("uses cached probe result when asset is not dirty", async () => {
@@ -41,7 +41,7 @@ it("uses cached probe result when asset is not dirty", async () => {
     cache.probes["foo"] = result;
     await probeAll([asset]);
     expect(asset.content.info).toStrictEqual(result);
-    expect(std.exec).not.toBeCalled();
+    expect(std.exec).not.toHaveBeenCalled();
 });
 
 it("reuses existing probe result with the same src", async () => {
@@ -51,14 +51,14 @@ it("reuses existing probe result with the same src", async () => {
     ctx.probes.set("foo", Promise.resolve(result));
     await probeAll([asset]);
     expect(asset.content.info).toStrictEqual(result);
-    expect(std.exec).not.toBeCalled();
+    expect(std.exec).not.toHaveBeenCalled();
 });
 
 it("allows compatible plugin override behaviour", async () => {
     await boot({ plugins: [{ probe: () => true }] });
     const spy = vi.spyOn(asset.content, "info", "set");
     await probeAll([asset]);
-    expect(spy).not.toBeCalled();
+    expect(spy).not.toHaveBeenCalled();
 });
 
 it("doesn't allow incompatible plugin override behaviour", async () => {
@@ -66,5 +66,5 @@ it("doesn't allow incompatible plugin override behaviour", async () => {
     asset.content.src = "/";
     const spy = vi.spyOn(asset.content, "info", "set");
     await probeAll([asset]);
-    expect(spy).toBeCalled();
+    expect(spy).toHaveBeenCalled();
 });

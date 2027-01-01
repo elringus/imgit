@@ -18,7 +18,7 @@ export const COVER_STYLE = `${COVER_CONTAINED_STYLE}margin-left:-100%;`;
 export async function buildAll(assets: EncodedAsset[]): Promise<BuiltAsset[]> {
     const merges = new Array<BuiltAsset>;
     for (let i = assets.length - 1; i >= 0; i--)
-        if (assets[i].spec?.merge) merges.push(<BuiltAsset>assets[i]);
+        if (assets[i].spec.merge) merges.push(<BuiltAsset>assets[i]);
         else await mergeAndBuild(<BuiltAsset>assets[i], merges);
     return <BuiltAsset[]>assets;
 }
@@ -66,7 +66,7 @@ async function buildPicture(asset: BuiltAsset, merges?: BuiltAsset[]): Promise<v
     asset.html = `<div class="${cls}" style="${COVER_CONTAINER_STYLE}" ${CONTAINER_ATTR}>`;
     asset.html += `<picture style="${COVER_CONTAINED_STYLE}">`;
     asset.html += await buildPictureSources(asset);
-    if (merges) for (const merge of merges) if (merge.content)
+    if (merges) for (const merge of merges)
         asset.html += await buildPictureSources(merge);
     asset.html += `<img ${LOADABLE_ATTR} alt="${asset.syntax.alt}" ${size} ${load}/>`;
     asset.html += `</picture>`;
@@ -135,7 +135,7 @@ function buildSizeAttributes(asset: BuiltAsset): string {
 }
 
 async function serve(path: string, asset: BuiltAsset): Promise<string> {
-    if (cfg.plugins) for (const plugin of cfg.plugins)
+    for (const plugin of cfg.plugins)
         if (plugin.serve) {
             const src = await plugin.serve(path, asset);
             if (src) return src;

@@ -73,14 +73,25 @@ it("doesn't fetch assets that are not dirty", async () => {
     cache.sizes[asset.content.src] = 1;
     std.fs.size.mockReturnValue(Promise.resolve(1));
     await fetchAll([asset]);
-    expect(std.fetch).not.toBeCalled();
+    expect(std.fetch).not.toHaveBeenCalled();
+});
+
+it("fetches assets marked dirty even when cached size matches", async () => {
+    await boot();
+    asset.content.src = "http://host.name/file.png";
+    asset.dirty = true;
+    std.fs.exists.mockReturnValue(Promise.resolve(true));
+    cache.sizes[asset.content.src] = 1;
+    std.fs.size.mockReturnValue(Promise.resolve(1));
+    await fetchAll([asset]);
+    expect(std.fetch).toHaveBeenCalledWith(asset.content.src, expect.anything());
 });
 
 it("doesn't fetch assets with local src", async () => {
     await boot();
     asset.content.src = "/foo.png";
     await fetchAll([asset]);
-    expect(std.fetch).not.toBeCalled();
+    expect(std.fetch).not.toHaveBeenCalled();
 });
 
 it("reuses fetches with same src", async () => {
@@ -89,7 +100,7 @@ it("reuses fetches with same src", async () => {
     asset.content.src = "http://host.name/file.png";
     asset.dirty = true;
     await fetchAll([asset]);
-    expect(std.fetch).not.toBeCalled();
+    expect(std.fetch).not.toHaveBeenCalled();
 });
 
 it("stores fetch promise in context", async () => {
@@ -104,7 +115,7 @@ it("creates dir for downloaded file when necessary", async () => {
     asset.content.src = "http://host.name/file.png";
     std.path.dirname.mockReturnValue("foo");
     await fetchAll([asset]);
-    expect(std.fs.mkdir).toBeCalledWith("foo");
+    expect(std.fs.mkdir).toHaveBeenCalledWith("foo");
 });
 
 it("writes downloaded file to fetch root dir", async () => {
@@ -112,7 +123,7 @@ it("writes downloaded file to fetch root dir", async () => {
     std.path.resolve.mockReturnValue("root");
     asset.content.src = "http://host.name/file.png";
     await fetchAll([asset]);
-    expect(std.fs.write).toBeCalledWith("root/host.name-file.png", expect.anything());
+    expect(std.fs.write).toHaveBeenCalledWith("root/host.name-file.png", expect.anything());
 });
 
 it("caches fetched file size", async () => {
@@ -139,7 +150,7 @@ it("handles retry response", async () => {
         headers: <never>new Map([["retry-after", "10"]])
     } satisfies Partial<Response>));
     await fetchAll([asset]);
-    expect(std.wait).toBeCalledWith(10);
+    expect(std.wait).toHaveBeenCalledWith(10);
     expect(std.fetch).toHaveBeenCalledTimes(2);
 });
 
@@ -167,7 +178,7 @@ it("allows compatible plugin override behaviour", async () => {
     await boot({ plugins: [{ fetch: () => true }] });
     const spy = vi.spyOn(asset.content, "local", "set");
     await fetchAll([asset]);
-    expect(spy).not.toBeCalled();
+    expect(spy).not.toHaveBeenCalled();
 });
 
 it("doesn't allow incompatible plugin override behaviour", async () => {
@@ -175,5 +186,5 @@ it("doesn't allow incompatible plugin override behaviour", async () => {
     asset.content.src = "/";
     const spy = vi.spyOn(asset.content, "local", "set");
     await fetchAll([asset]);
-    expect(spy).toBeCalled();
+    expect(spy).toHaveBeenCalled();
 });

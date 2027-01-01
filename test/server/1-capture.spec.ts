@@ -25,6 +25,12 @@ it("captures syntax with custom regex", async () => {
     });
 });
 
+it("ignores regex matches without named groups", async () => {
+    await boot({ regex: [/!\[]\((.+?)\)/g] });
+    const assets = await captureAll("![](foo)");
+    expect(assets).toHaveLength(0);
+});
+
 it("captures syntax with multiple regex", async () => {
     await boot({ regex: [/!\[]\((?<url>.+?)\)/g, /<Imgit.*url="(?<url>.+?)".*\/>/g] });
     const assets = await captureAll(`![](foo)<Imgit url="bar"/>`);

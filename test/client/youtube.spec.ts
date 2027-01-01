@@ -9,12 +9,12 @@ afterEach(tear);
 it("adds mutation handler on import", async () => {
     const addHandler = vi.spyOn(await import("../../src/client/mutation.js"), "addHandler");
     await importModule();
-    expect(addHandler).toBeCalled();
+    expect(addHandler).toHaveBeenCalled();
 });
 
 it("queries document body on import", async () => {
     await importModule();
-    expect(document.body.querySelectorAll).toBeCalled();
+    expect(document.body.querySelectorAll).toHaveBeenCalled();
 });
 
 it("doesn't throw when document is not defined on import", async () => {
@@ -30,8 +30,8 @@ it("adds listener for click event on added poster and banner", async () => {
         query.includes(".imgit-youtube-poster") ? [poster] :
             query.includes(".imgit-youtube-banner") ? [banner] : []);
     ctx.mutation.mutate!([{ addedNodes: [global.document!.body], removedNodes: [] }]);
-    expect(poster.addEventListener).toBeCalledWith("click", expect.anything());
-    expect(banner.addEventListener).toBeCalledWith("click", expect.anything());
+    expect(poster.addEventListener).toHaveBeenCalledWith("click", expect.anything());
+    expect(banner.addEventListener).toHaveBeenCalledWith("click", expect.anything());
 });
 
 it("removes listener for click event on removed poster and banner", async () => {
@@ -42,8 +42,8 @@ it("removes listener for click event on removed poster and banner", async () => 
         query.includes(".imgit-youtube-poster") ? [poster] :
             query.includes(".imgit-youtube-banner") ? [banner] : []);
     ctx.mutation.mutate!([{ addedNodes: [], removedNodes: [global.document!.body] }]);
-    expect(poster.removeEventListener).toBeCalledWith("click", expect.anything());
-    expect(banner.removeEventListener).toBeCalledWith("click", expect.anything());
+    expect(poster.removeEventListener).toHaveBeenCalledWith("click", expect.anything());
+    expect(banner.removeEventListener).toHaveBeenCalledWith("click", expect.anything());
 });
 
 it("opens data-href in new tab on banner click", async () => {
@@ -56,7 +56,7 @@ it("opens data-href in new tab on banner click", async () => {
         query.includes(".imgit-youtube-banner") ? [banner] : []);
     ctx.mutation.mutate!([{ addedNodes: [global.document!.body], removedNodes: [] }]);
     clicked!({ currentTarget: banner });
-    expect(global.window.open).toBeCalledWith("foo", "_blank");
+    expect(global.window.open).toHaveBeenCalledWith("foo", "_blank");
 });
 
 it("adds loading class to container, src to iframe and listens load event on poster click", async () => {
@@ -75,9 +75,9 @@ it("adds loading class to container, src to iframe and listens load event on pos
         query.includes(".imgit-youtube-poster") ? [poster] : []);
     ctx.mutation.mutate!([{ addedNodes: [global.document!.body], removedNodes: [] }]);
     clicked!({ currentTarget: poster });
-    expect(container.classList.add).toBeCalledWith("imgit-youtube-loading");
+    expect(container.classList.add).toHaveBeenCalledWith("imgit-youtube-loading");
     expect(iframe.src).toStrictEqual("foo");
-    expect(iframe.addEventListener).toBeCalledWith("load", expect.anything());
+    expect(iframe.addEventListener).toHaveBeenCalledWith("load", expect.anything());
 });
 
 it("adds playing class to container and un-hides player on iframe loaded", async () => {
@@ -102,7 +102,7 @@ it("adds playing class to container and un-hides player on iframe loaded", async
     ctx.mutation.mutate!([{ addedNodes: [global.document!.body], removedNodes: [] }]);
     clicked!({ currentTarget: poster });
     loaded!({ currentTarget: iframe });
-    expect(container.classList.add).toBeCalledWith("imgit-youtube-playing");
+    expect(container.classList.add).toHaveBeenCalledWith("imgit-youtube-playing");
     expect(player.hidden).toBeFalsy();
 });
 

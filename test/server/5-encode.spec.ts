@@ -20,7 +20,7 @@ it("waits for for all fetches to complete before encoding", async () => {
         return Promise.resolve();
     });
     await encodeAll([asset]);
-    expect(std.wait).toBeCalledTimes(2);
+    expect(std.wait).toHaveBeenCalledTimes(2);
 });
 
 it("throws when can't get spec for encoded content type", async () => {
@@ -55,7 +55,7 @@ it("scales down to specified global width threshold when content width is larger
     asset.content.info.type = "image/png";
     asset.content.info.width = 10;
     await encodeAll([asset]);
-    expect(std.exec).toBeCalledWith(expect.stringContaining("scale=iw*0.1"));
+    expect(std.exec).toHaveBeenCalledWith(expect.stringContaining("scale=iw*0.1"));
 });
 
 it("scales down to specified asset width threshold when content width is larger", async () => {
@@ -66,7 +66,7 @@ it("scales down to specified asset width threshold when content width is larger"
     asset.content.info.width = 10;
     asset.spec.width = 5;
     await encodeAll([asset]);
-    expect(std.exec).toBeCalledWith(expect.stringContaining("scale=iw*0.5"));
+    expect(std.exec).toHaveBeenCalledWith(expect.stringContaining("scale=iw*0.5"));
 });
 
 it("respects encode spec scaling when resolving scale factor for width threshold", async () => {
@@ -84,7 +84,7 @@ it("respects encode spec scaling when resolving scale factor for width threshold
     asset.content.info.width = 10;
     asset.spec.width = 10;
     await encodeAll([asset]);
-    expect(std.exec).toBeCalledWith(expect.stringContaining("scale=iw*0.1"));
+    expect(std.exec).toHaveBeenCalledWith(expect.stringContaining("scale=iw*0.1"));
 });
 
 it("skips encoding when asset is not dirty, encoded file exist and spec cache is valid", async () => {
@@ -103,7 +103,7 @@ it("skips encoding when asset is not dirty, encoded file exist and spec cache is
     cache.specs["/file.png@main"] = { ext: "", codec: "foo", scale: 1 };
     cache.specs["/file.png@cover"] = { ext: "", codec: "bar", scale: 0.5, select: 0, blur: 1 };
     await encodeAll([asset]);
-    expect(std.exec).not.toBeCalled();
+    expect(std.exec).not.toHaveBeenCalled();
 });
 
 it("skips encoding when content with the same source and profile is already (being) encoded", async () => {
@@ -113,7 +113,7 @@ it("skips encoding when content with the same source and profile is already (bei
     ctx.encodes.set("/file.png@main", Promise.resolve());
     ctx.encodes.set("/file.png@cover", Promise.resolve());
     await encodeAll([asset]);
-    expect(std.exec).not.toBeCalled();
+    expect(std.exec).not.toHaveBeenCalled();
 });
 
 it("doesn't skip encoding when cached spec differs", async () => {
@@ -132,7 +132,7 @@ it("doesn't skip encoding when cached spec differs", async () => {
     cache.specs["/file.png@main"] = { ext: "", codec: "foo", scale: 2 };
     cache.specs["/file.png@cover"] = { ext: "", codec: "baz", scale: 0.5, select: 0, blur: 1 };
     await encodeAll([asset]);
-    expect(std.exec).toBeCalledTimes(2);
+    expect(std.exec).toHaveBeenCalledTimes(2);
 });
 
 it("encodes safe variant when content type is not safe", async () => {
@@ -274,7 +274,7 @@ it("blurs dense variant when specified in spec config", async () => {
     asset.spec.width = 1;
     asset.content.info.width = 2;
     await encodeAll([asset]);
-    expect(std.exec).toBeCalledWith(expect.stringContaining("boxblur="));
+    expect(std.exec).toHaveBeenCalledWith(expect.stringContaining("boxblur="));
 });
 
 it("encodes cover variant by default", async () => {
@@ -313,38 +313,38 @@ it("scales covers relative to threshold when content width is larger", async () 
     asset.content.info.type = "image/png";
     asset.content.info.width = 100;
     await encodeAll([asset]);
-    expect(std.exec).toBeCalledWith(expect.stringContaining("scale=iw*0.01"));
+    expect(std.exec).toHaveBeenCalledWith(expect.stringContaining("scale=iw*0.01"));
 });
 
 it("logs ffmpeg error", async () => {
     await boot();
     std.exec.mockReturnValue(Promise.resolve({ out: "", err: Error("foo") }));
     await encodeAll([asset]);
-    expect(std.log.err).toBeCalledWith("ffmpeg error: foo");
+    expect(std.log.err).toHaveBeenCalledWith("ffmpeg error: foo");
 });
 
 it("maps alpha channel when content has alpha and container is avif", async () => {
-    await boot({ root: "public" });
+    await boot({ root: "public", cover: null });
     asset.content.info.type = "image/png";
     asset.content.info.alpha = true;
     await encodeAll([asset]);
-    expect(std.exec).toBeCalledWith(expect.stringContaining("-map"));
+    expect(std.exec).toHaveBeenCalledWith(expect.stringContaining("-map"));
 });
 
-it("doesn't maps alpha channel when content has no alpha", async () => {
-    await boot({ root: "public" });
+it("doesn't map alpha channel when content has no alpha", async () => {
+    await boot({ root: "public", cover: null });
     asset.content.info.type = "image/png";
     asset.content.info.alpha = false;
     await encodeAll([asset]);
-    expect(std.exec).toBeCalledWith(expect.not.stringContaining("-map"));
+    expect(std.exec).toHaveBeenCalledWith(expect.not.stringContaining("-map"));
 });
 
-it("doesn't maps alpha channel when content has alpha, but container is not avif", async () => {
-    await boot({ root: "public" });
+it("doesn't map alpha channel when content has alpha, but container is not avif", async () => {
+    await boot({ root: "public", cover: null });
     asset.content.info.type = "video/webm";
     asset.content.info.alpha = true;
     await encodeAll([asset]);
-    expect(std.exec).toBeCalledWith(expect.stringContaining("-map"));
+    expect(std.exec).toHaveBeenCalledWith(expect.not.stringContaining("-map"));
 });
 
 it("respects custom suffixes", async () => {
@@ -374,7 +374,7 @@ it("allows compatible plugin override behaviour", async () => {
     await boot({ plugins: [{ encode: () => true }] });
     const spy = vi.spyOn(asset.content, "encoded", "set");
     await encodeAll([asset]);
-    expect(spy).not.toBeCalled();
+    expect(spy).not.toHaveBeenCalled();
 });
 
 it("doesn't allow incompatible plugin override behaviour", async () => {
@@ -382,5 +382,5 @@ it("doesn't allow incompatible plugin override behaviour", async () => {
     asset.content.src = "/";
     const spy = vi.spyOn(asset.content, "encoded", "set");
     await encodeAll([asset]);
-    expect(spy).toBeCalled();
+    expect(spy).toHaveBeenCalled();
 });

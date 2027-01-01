@@ -39,7 +39,7 @@ it("uses cached youtube thumbnail when exists", async () => {
     asset.syntax.url = "https://youtube.com/watch?v=foo";
     await resolveAll([asset]);
     expect(asset.content.src).toStrictEqual("foo-thumb");
-    expect(std.fetch).not.toBeCalled();
+    expect(std.fetch).not.toHaveBeenCalled();
 });
 
 it("warns when fails to resolve thumbnail", async () => {
@@ -47,7 +47,7 @@ it("warns when fails to resolve thumbnail", async () => {
     await boot({ plugins: [youtube()] });
     asset.syntax.url = "https://youtube.com/watch?v=foo";
     await resolveAll([asset]);
-    expect(std.log.warn).toBeCalledWith(expect.stringMatching(/Failed to resolve thumbnail/));
+    expect(std.log.warn).toHaveBeenCalledWith(expect.stringMatching(/Failed to resolve thumbnail/));
 });
 
 it("resolves asset spec", async () => {

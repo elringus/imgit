@@ -40,12 +40,12 @@ it("allows compatible plugin override behaviour", async () => {
     await boot({ plugins: [{ resolve: () => true }] });
     const spy = vi.spyOn(asset, "content", "set");
     await resolveAll([asset]);
-    expect(spy).not.toBeCalled();
+    expect(spy).not.toHaveBeenCalled();
 });
 
 it("doesn't allow incompatible plugin override behaviour", async () => {
     await boot({ plugins: [{}, { resolve: () => false }] });
     const spy = vi.spyOn(asset, "content", "set");
     await resolveAll([asset]);
-    expect(spy).toBeCalled();
+    expect(spy).toHaveBeenCalled();
 });

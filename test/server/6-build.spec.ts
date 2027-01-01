@@ -152,7 +152,7 @@ it("includes cover source specified globally", async () => {
     asset.content.info.type = "image/png";
     asset.content.cover = "/file.png@cover.avif";
     await buildAll([asset]);
-    expect(asset.html).not.toContain(`srcset="foo`);
+    expect(asset.html).toContain(`src="foo"`);
 });
 
 it("doesn't build cover when disabled globally", async () => {
@@ -171,7 +171,7 @@ it("reuses cached cover base64 when asset is not dirty", async () => {
     cache.covers["/file.png"] = "cached";
     await buildAll([asset]);
     expect(asset.html).toContain(`srcset="data:image/avif;base64,cached`);
-    expect(std.base64).not.toBeCalled();
+    expect(std.base64).not.toHaveBeenCalled();
 });
 
 it("doesn't reuse cached cover base64 when asset is dirty and updates cache", async () => {
@@ -184,7 +184,7 @@ it("doesn't reuse cached cover base64 when asset is dirty and updates cache", as
     std.base64.mockReturnValue(Promise.resolve("bar"));
     await buildAll([asset]);
     expect(asset.html).toContain(`srcset="data:image/avif;base64,bar`);
-    expect(std.base64).toBeCalled();
+    expect(std.base64).toHaveBeenCalled();
     expect(cache.covers["/file.png"]).toStrictEqual("bar");
 });
 
@@ -208,7 +208,7 @@ it("allows compatible build plugin override behaviour", async () => {
     await boot({ plugins: [{ build: () => true }] });
     const spy = vi.spyOn(asset, "html", "set");
     await buildAll([asset]);
-    expect(spy).not.toBeCalled();
+    expect(spy).not.toHaveBeenCalled();
 });
 
 it("doesn't allow incompatible build plugin override behaviour", async () => {
@@ -216,7 +216,7 @@ it("doesn't allow incompatible build plugin override behaviour", async () => {
     asset.content.info.type = "image/png";
     const spy = vi.spyOn(asset, "html", "set");
     await buildAll([asset]);
-    expect(spy).toBeCalled();
+    expect(spy).toHaveBeenCalled();
 });
 
 it("allows compatible serve plugin override served source", async () => {

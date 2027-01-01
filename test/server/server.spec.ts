@@ -35,14 +35,14 @@ describe("cache", () => {
         std.path.join.mockImplementation(p => p);
         await boot({ cache: { root: "foo" } });
         await exit();
-        expect(std.fs.read).toBeCalledWith(expect.stringContaining("foo"), "utf8");
-        expect(std.fs.write).toBeCalledWith(expect.stringContaining("foo"), expect.anything());
+        expect(std.fs.read).toHaveBeenCalledWith(expect.stringContaining("foo"), "utf8");
+        expect(std.fs.write).toHaveBeenCalledWith(expect.stringContaining("foo"), expect.anything());
     });
 
     it("doesn't read not write when cache is disabled", async () => {
         await boot({ cache: null });
         await exit();
-        expect(std.fs.read).not.toBeCalled();
-        expect(std.fs.write).not.toBeCalled();
+        expect(std.fs.read).not.toHaveBeenCalled();
+        expect(std.fs.write).not.toHaveBeenCalled();
     });
 });
