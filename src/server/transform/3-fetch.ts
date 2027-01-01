@@ -38,7 +38,7 @@ async function fetchWithRetries(src: string, out: string): Promise<void> {
     catch (error) {
         ctx.retries.set(src, (ctx.retries.get(src) ?? 0) + 1);
         if (ctx.retries.get(src)! > cfg.fetch.retries) {
-            await std.fs.remove(out);
+            if (await std.fs.exists(out)) await std.fs.remove(out);
             throw error;
         }
         std.log.warn(`Failed to download ${src}, retrying. (error: ${error})`);
@@ -49,7 +49,7 @@ async function fetchWithRetries(src: string, out: string): Promise<void> {
 
 async function fetchWithTimeout(src: string, out: string): Promise<void> {
     const abort = new AbortController();
-    const timeoutId = setTimeout(abort.abort, cfg.fetch.timeout * 1000);
+    const timeoutId = setTimeout(() => abort.abort(), cfg.fetch.timeout * 1000);
     try { await fetchAndWriteTo(src, out, abort.signal); }
     finally { clearTimeout(timeoutId); }
 }

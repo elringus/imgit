@@ -142,6 +142,25 @@ it("retries failed fetches up to the limit specified in config, then throws", as
     expect(std.fetch).toHaveBeenCalledTimes(3);
 });
 
+it("aborts timed out fetches", async () => {
+    await boot({ fetch: { timeout: 0, retries: 0 } });
+    asset.content.src = "http://host.name/file.png";
+    std.fetch.mockImplementation((_, signal) => new Promise((_, reject) => {
+        signal.onabort = () => reject(signal.reason);
+    }));
+    await expect(fetchAll([asset])).rejects.toMatchObject({ name: "AbortError" });
+    expect(std.fs.remove).not.toHaveBeenCalled();
+});
+
+it("removes incomplete files when a download fails", async () => {
+    await boot({ fetch: { retries: 0 } });
+    asset.content.src = "http://host.name/file.png";
+    std.fs.exists.mockReturnValue(Promise.resolve(true));
+    std.fs.write.mockRejectedValueOnce(Error("failed to write"));
+    await expect(fetchAll([asset])).rejects.toThrow("failed to write");
+    expect(std.fs.remove).toHaveBeenCalledWith(asset.content.local);
+});
+
 it("handles retry response", async () => {
     await boot();
     asset.content.src = "http://host.name/file.png";
