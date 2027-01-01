@@ -1,11 +1,12 @@
 # SolidStart
 
-[SolidStart](https://start.solidjs.com) is a fullstack web framework built on top of popular Solid library. It has `vite.plugins` option, where you can inject imgit to perform the transformations over the project content.
+[SolidStart](https://start.solidjs.com) 2 uses Vite plugins. Add imgit before the SolidStart plugin in `vite.config.ts`:
 
 ::: code-group
 
 ```ts [vite.config.ts]
-import { defineConfig } from "@solidjs/start/config";
+import { defineConfig } from "vite";
+import { solidStart } from "@solidjs/start/config";
 
 // Importing imgit plugin for vite, as well as imgit plugins
 // for YouTube and SVG. In order for relative imports to work
@@ -18,9 +19,8 @@ export default defineConfig({
     // Configure and inject imgit. In this case we set width threshold
     // to 800px, so that when content is larger it'll be scaled down,
     // while high-res original will still be shown on high-dpi displays.
-    // We also install YouTube and SVG plugins to imgit and make
-    // it produce JSX.
-    plugins: [imgit({ width: 800, plugins: [youtube(), svg()] })]
+    // We also install YouTube and SVG plugins to imgit.
+    plugins: [imgit({ width: 800, plugins: [youtube(), svg()] }), solidStart()]
 });
 ```
 

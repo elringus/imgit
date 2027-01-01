@@ -6,7 +6,7 @@
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { unstable_vitePlugin as remix } from "@remix-run/dev";
+import { vitePlugin as remix } from "@remix-run/dev";
 
 // Importing imgit plugin for vite, as well as imgit plugins
 // for YouTube and SVG. In order for relative imports to work

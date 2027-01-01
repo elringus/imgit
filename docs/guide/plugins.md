@@ -30,7 +30,7 @@ export default { capture } satisfies Plugin;
 
 function capture(content: string, assets: CapturedAsset[]): boolean {
     // Run default capture behaviour.
-    stages.capture.capture(content, assets);
+    stages.capture.assets(content, assets);
     // When nothing is captured, do nothing.
     if (assets.length === 0) return true;
     // Find code block ranges in the source document.
