@@ -30,8 +30,8 @@
         "deploy": "npm publish --access public"
     },
     "devDependencies": {
-        "typescript": "^5.3.3",
-        "vitest": "^1.2.2",
-        "@vitest/coverage-v8": "^1.2.2"
+        "typescript": "7.1.2",
+        "vitest": "5.1.2",
+        "@vitest/coverage-v8": "5.1.2"
     }
 }

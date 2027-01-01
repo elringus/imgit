@@ -13,12 +13,12 @@ import { exec } from "node:child_process";
 import { Platform } from "./platform.js";
 
 // https://nodejs.org/api/buffer.html
-declare module Buffer {
+declare namespace Buffer {
     const from: (data: Uint8Array) => { toString: (fmt: string) => string };
 }
 
 // https://nodejs.org/api/process.html
-declare module process {
+declare namespace process {
     const stdout: {
         isTTY?: boolean;
         clearLine: (idx: number) => void;
@@ -28,7 +28,7 @@ declare module process {
 }
 
 // https://nodejs.org/api/console.html
-declare module console {
+declare namespace console {
     const info: (msg: string) => void;
     const warn: (msg: string) => void;
     const error: (msg: string) => void;

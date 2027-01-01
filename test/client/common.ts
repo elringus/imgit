@@ -4,7 +4,7 @@ import { Mock, vi } from "vitest";
 export type Global = {
     window: {
         navigator: { userAgent: string };
-        open: Mock<[string, string]>;
+        open: Mock<(url: string, target: string) => void>;
         MutationObserver?: object;
         IntersectionObserver?: object;
     };
@@ -15,7 +15,7 @@ export type Global = {
 
 // https://developer.mozilla.org/docs/Web/API/DOMTokenList
 export class TokenList {
-    add: Mock<[string]> = vi.fn();
+    add = vi.fn<(token: string) => void>();
 }
 
 // https://developer.mozilla.org/docs/Web/API/Node
@@ -31,10 +31,10 @@ export class Element extends Node {
     public lastChild?: Element;
     public hidden?: boolean;
     constructor(public tagName: string) { super(); }
-    addEventListener: Mock<[string, (evt: Event) => void]> = vi.fn();
-    removeEventListener: Mock<[string, (evt: Event) => void]> = vi.fn();
-    querySelectorAll: Mock<[string], Element[]> = <never>vi.fn(() => []);
-    closest: Mock<[string], Element> = vi.fn();
+    addEventListener = vi.fn<(type: string, handler: (evt: Event) => void) => void>();
+    removeEventListener = vi.fn<(type: string, handler: (evt: Event) => void) => void>();
+    querySelectorAll = vi.fn<(selector: string) => Element[]>(() => []);
+    closest = vi.fn<(selector: string) => Element>();
 }
 
 // https://developer.mozilla.org/docs/Web/API/HTMLVideoElement
@@ -113,8 +113,8 @@ export function setup(global: Global): void {
         IntersectionObserver: IntersectionObserverMock
     };
     global.document = { body: new Element("BODY") };
-    global.MutationObserver = vi.fn(handle => new MutationObserverMock(handle));
-    global.IntersectionObserver = vi.fn(handle => new IntersectionObserverMock(handle));
+    global.MutationObserver = vi.fn(MutationObserverMock);
+    global.IntersectionObserver = vi.fn(IntersectionObserverMock);
 }
 
 export function tear() {

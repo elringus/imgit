@@ -5,7 +5,7 @@ import $path from "node:path";
 import type { Platform } from "./platform.js";
 
 // https://github.com/oven-sh/bun/tree/main/packages/bun-types
-declare module Bun {
+declare namespace Bun {
     const file: (path: string) => {
         exists: () => Promise<boolean>;
         arrayBuffer: () => Promise<ArrayBuffer>;
@@ -22,12 +22,12 @@ declare module Bun {
 }
 
 // Bun shim for https://nodejs.org/api/buffer.html
-declare module Buffer {
+declare namespace Buffer {
     const from: (data: Uint8Array) => { toString: (fmt: string) => string };
 }
 
 // Bun shim for https://nodejs.org/api/process.html
-declare module process {
+declare namespace process {
     const stdout: {
         isTTY?: boolean;
         clearLine: (idx: number) => void;
@@ -37,7 +37,7 @@ declare module process {
 }
 
 // Bun shim for: https://nodejs.org/api/console.html
-declare module console {
+declare namespace console {
     const info: (msg: string) => void;
     const warn: (msg: string) => void;
     const error: (msg: string) => void;

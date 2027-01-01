@@ -20,7 +20,7 @@ async function detect(): Promise<Platform> {
     throw Error("Failed to detect JavaScript runtime; specify 'platform' via plugin parameter.");
 }
 
-declare module process {
+declare namespace process {
     const versions: {
         bun?: boolean;
         node?: boolean;

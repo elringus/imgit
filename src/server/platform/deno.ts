@@ -7,7 +7,7 @@ import * as $base64 from "https://deno.land/std/encoding/base64.ts";
 import { Platform } from "./platform.js";
 
 // https://github.com/denoland/deno/releases/download/v1.38.1/lib.deno.d.ts
-declare module Deno {
+declare namespace Deno {
     const readFile: (path: string) => Promise<Uint8Array>;
     const readTextFile: (path: string) => Promise<string>;
     const writeFile: (path: string, content: Uint8Array) => Promise<void>;
@@ -22,7 +22,7 @@ declare module Deno {
 }
 
 // https://deno.land/api?s=Console
-declare module console {
+declare namespace console {
     const info: (msg: string) => void;
     const warn: (msg: string) => void;
     const error: (msg: string) => void;
