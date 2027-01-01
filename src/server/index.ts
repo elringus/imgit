@@ -14,7 +14,7 @@ export * from "./asset.js";
 
 /** Initializes build context with specified options.
  *  @param prefs Build preferences; will use pre-defined defaults when not assigned.
- *  @param platform Runtime APIs to use; will attempt to detect automatically when not assigned. */
+ *  @param platform Runtime APIs to use; defaults to Node.js APIs. */
 export async function boot(prefs?: Prefs, platform?: Platform): Promise<void> {
     await bind(platform);
     if (prefs) configure(prefs);

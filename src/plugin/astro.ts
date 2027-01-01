@@ -18,7 +18,7 @@ export type AstroInjector = (stage: "page", content: string) => void;
 
 /** Creates imgit integration instance for astro.
  *  @param prefs Plugin preferences; will use pre-defined defaults when not assigned.
- *  @param platform Runtime APIs to use; will attempt to detect automatically when not assigned. */
+ *  @param platform Runtime APIs to use; defaults to Node.js APIs. */
 export default function (prefs?: Prefs, platform?: Platform): AstroIntegration {
     return {
         name: "imgit",
