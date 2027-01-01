@@ -41,7 +41,7 @@ export function setup() {
         syntax: { text: "", index: 0, url: "" },
         spec: {},
         dirty: false,
-        content: { src: "", local: "", info: { type: "", alpha: false, height: 0, width: 0 }, encoded: "" },
+        content: { src: "", local: "", info: { type: "", height: 0, width: 0 }, encoded: "" },
         html: ""
     };
     for (const prop of Object.getOwnPropertyNames(cache))

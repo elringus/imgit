@@ -326,15 +326,25 @@ it("logs ffmpeg error", async () => {
 it("maps alpha channel when content has alpha and container is avif", async () => {
     await boot({ root: "public", cover: null });
     asset.content.info.type = "image/png";
-    asset.content.info.alpha = true;
+    asset.content.info.alpha = {};
     await encodeAll([asset]);
-    expect(std.exec).toHaveBeenCalledWith(expect.stringContaining("-map"));
+    expect(std.exec).toHaveBeenCalledWith(expect.stringContaining(`-map "[rgb]" -map "[a]"`));
+});
+
+it("uses alpha stream group when encoding", async () => {
+    await boot({ cover: null });
+    asset.content.info.type = "image/avif";
+    asset.content.info.alpha = { group: 0 };
+    await encodeAll([asset]);
+    expect(std.exec).toHaveBeenCalledWith(expect.stringContaining("[0:g:0:0]"));
+    expect(std.exec).toHaveBeenCalledWith(expect.stringContaining("[0:g:0:1]"));
+    expect(std.exec).toHaveBeenCalledWith(expect.stringContaining("[0:g:0]"));
 });
 
 it("doesn't map alpha channel when content has no alpha", async () => {
     await boot({ root: "public", cover: null });
     asset.content.info.type = "image/png";
-    asset.content.info.alpha = false;
+    asset.content.info.alpha = undefined;
     await encodeAll([asset]);
     expect(std.exec).toHaveBeenCalledWith(expect.not.stringContaining("-map"));
 });
@@ -342,7 +352,7 @@ it("doesn't map alpha channel when content has no alpha", async () => {
 it("doesn't map alpha channel when content has alpha, but container is not avif", async () => {
     await boot({ root: "public", cover: null });
     asset.content.info.type = "video/webm";
-    asset.content.info.alpha = true;
+    asset.content.info.alpha = {};
     await encodeAll([asset]);
     expect(std.exec).toHaveBeenCalledWith(expect.not.stringContaining("-map"));
 });

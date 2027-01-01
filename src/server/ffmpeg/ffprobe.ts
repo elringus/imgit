@@ -2,15 +2,17 @@ import { ContentInfo } from "../asset.js";
 import { std, getExtension } from "../common.js";
 
 // https://ffmpeg.org/ffprobe.html
-const args = "-loglevel error -select_streams v:0 -show_entries stream=width,height,pix_fmt -of csv=p=0";
+const args = "-v error -select_streams v:0 -show_entries stream=width,height,pix_fmt:stream_group=index,type -of csv=p=0";
 
 export async function ffprobe(path: string): Promise<ContentInfo> {
     const { out, err } = await std.exec(`ffprobe ${args} "${path}"`);
     if (err) std.log.err(`ffprobe error: ${err.message}`);
-    const parts = out.split(",");
-    const alpha = alphaFormats.has(parts[2].trim());
-    const type = resolveTypeNaive(path);
-    return { width: Number(parts[0]), height: Number(parts[1]), alpha, type };
+    const [width, height, format] = out.trim().split("\n").at(-1)!.split(",");
+    const group = out.match(/^(\d+),Alpha\b/m);
+    const info: ContentInfo = { width: Number(width), height: Number(height), type: resolveTypeNaive(path) };
+    if (group) info.alpha = { group: Number(group[1]) };
+    else if (alphaFormats.has(format)) info.alpha = {};
+    return info;
 }
 
 function resolveTypeNaive(path: string): string {
@@ -96,5 +98,19 @@ const alphaFormats = new Set<string>([
     "rgbaf16be",
     "rgbaf16le",
     "rgbaf32be",
-    "rgbaf32le"
+    "rgbaf32le",
+    "gbrap14be",
+    "gbrap14le",
+    "ayuv",
+    "uyva",
+    "rgba128be",
+    "rgba128le",
+    "gbrapf16be",
+    "gbrapf16le",
+    "yaf32be",
+    "yaf32le",
+    "yaf16be",
+    "yaf16le",
+    "gbrap32be",
+    "gbrap32le"
 ]);

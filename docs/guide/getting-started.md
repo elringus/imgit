@@ -1,6 +1,6 @@
 # Getting Started
 
-Make sure [ffmpeg](https://ffmpeg.org) version 6.0 or later is available in system path. You can either [build from source](https://trac.ffmpeg.org/wiki/CompilationGuide) or install from a package manager:
+Make sure [FFmpeg](https://ffmpeg.org) 9.1 and FFprobe 9.1 are on your `PATH`. You can either [build from source](https://trac.ffmpeg.org/wiki/CompilationGuide) or install from a package manager:
 
 ::: code-group
 

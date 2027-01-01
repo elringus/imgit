@@ -34,7 +34,7 @@ export async function importImgitAsset(importId: string): Promise<string> {
                     type: "${asset.content.info.type}",
                     height: ${size.height},
                     width: ${size.width},
-                    alpha: ${asset.content.info.alpha}
+                    alpha: ${JSON.stringify(asset.content.info.alpha)}
                 }
             }`;
 }

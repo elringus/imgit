@@ -9,7 +9,7 @@ it("assumes imgit import when starts with imgit:", async () => {
 });
 
 it("invokes build pipeline when importing imgit asset", async () => {
-    const info: ContentInfo = { alpha: true, width: 7, height: 6, type: "foo" };
+    const info: ContentInfo = { alpha: { group: 0 }, width: 7, height: 6, type: "image/avif" };
     const content: EncodedContent = { info, src: "", encoded: "bar", dense: "baz", local: "" };
     const asset = { content };
     vi.spyOn(await import("../../src/server/transform/index.js"), "stages", "get").mockReturnValue({
@@ -36,10 +36,10 @@ it("invokes build pipeline when importing imgit asset", async () => {
                     safe: undefined
                 },
                 info: {
-                    type: "foo",
+                    type: "image/avif",
                     height: 2,
                     width: 1,
-                    alpha: true
+                    alpha: {"group":0}
                 }
             }`);
 });

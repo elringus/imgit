@@ -36,12 +36,14 @@ type AssetImport = {
         type: string,
         height: number,
         width: number,
-        alpha: boolean
+        alpha?: { group?: number }
     }
 };
 ```
 
 — where `content` are the sources of the generated optimized files, which you can assign to the various `src` attributes of the built HTML. Additional `info` object contains metadata describing the imported asset, such its dimensions and MIME type, which may be helpful when building the host component.
+
+`info.alpha` is `undefined` for opaque sources, `{}` for embedded alpha, and `{ group: N }` when FFprobe reports a separate alpha stream group. Group indices start at zero.
 
 ::: tip
 When using TypeScript, add `/// <reference types="imgit/client" />` to a `.d.ts` file anywhere under project source directory to correctly resolve virtual asset imports.

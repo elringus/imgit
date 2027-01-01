@@ -91,8 +91,8 @@ export type ContentInfo = {
     width: number;
     /** Height of the media content, in pixels. */
     height: number;
-    /** Whether the media content has alpha channel (transparency). */
-    alpha?: boolean;
+    /** Alpha channel, with the stream group index when stored separately. */
+    alpha?: { group?: number };
 };
 
 /** Asset with all the applicable encoded/generated content available on local file system. */
